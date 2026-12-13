@@ -1,0 +1,41 @@
+.produit-container {
+  padding: 20px;
+  background: #f4f6f9;
+}
+
+/* Header Card */
+.stats-card {
+  background: #0d6efd;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.stats-card i {
+  font-size: 40px;
+}
+
+.stats-card h3 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.stats-card span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Table image */
+.img-table {
+  width: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* Card */
+.card {
+  border-radius: 12px;
+}

@@ -1,0 +1,107 @@
+<div class="container py-5">
+
+
+  <div *ngIf="message" class="toast show position-fixed top-0 end-0 p-3" style="z-index:1055;">
+    <div [ngClass]="message.type === 'success' ? 'bg-success text-white' : 'bg-danger text-white'"
+      class="toast-body rounded">
+      {{ message.text }}
+      <button type="button" class="btn-close btn-close-white ms-2" (click)="message=null"></button>
+    </div>
+  </div>
+
+
+  <div class="card shadow-lg mb-5 rounded-4 border-0">
+    <div class="card-body">
+      <h3 class="card-title mb-4 text-primary">Ajouter un Mouvement</h3>
+      <form [formGroup]="mouvementForm" (ngSubmit)="submit()" class="row g-4">
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Produit</label>
+          <select formControlName="idP" class="form-select shadow-sm">
+            <option [ngValue]="null">-- choisir un produit --</option>
+
+            <option *ngFor="let p of produits" [value]="p.idP">{{ p.nomP }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Type</label>
+          <select formControlName="typeM" class="form-select shadow-sm">
+            <option value="ENTREE">ENTREE</option>
+            <option value="SORTIE">SORTIE</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Quantité</label>
+          <input type="number" formControlName="quantiteM" class="form-control shadow-sm" required>
+        </div>
+
+        <div class="col-12 text-end mt-3">
+          <button type="submit" class="btn btn-primary px-5 py-2 shadow-sm fw-semibold">
+            Ajouter
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <ng-container *ngIf="authService.isAdmin()">
+    <div class="card mb-4 shadow-sm rounded-4 border-0 p-3">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Date de début</label>
+          <input type="date" class="form-control" [(ngModel)]="startDate" name="startDate"
+            (ngModelChange)="applyDateFilter()">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Date de fin</label>
+          <input type="date" class="form-control" [(ngModel)]="endDate" name="endDate"
+            (ngModelChange)="applyDateFilter()">
+        </div>
+        <div class="col-md-4 text-end">
+          <button class="btn btn-secondary" (click)="resetFilter()">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+
+
+
+  <div class="card shadow-lg rounded-4 border-0">
+    <div class="card-body">
+      <h4 class="card-title mb-4 text-primary">Liste des Mouvements</h4>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle table-bordered border-light">
+          <thead class="table-light">
+            <tr>
+
+              <th>Produit</th>
+              <th>Type</th>
+              <th>Quantité en L</th>
+              <th>Date</th>
+              <th>Utilisateur</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let m of displayedMouvements" class="align-middle">
+
+              <td>{{ m.produitNom }}</td>
+              <td>
+                <span class="badge px-3 py-2 rounded-pill"
+                  [ngClass]="m.typeM === 'ENTREE' ? 'bg-success text-white' : 'bg-danger text-white'">
+                  {{ m.typeM }}
+                </span>
+              </td>
+              <td [ngClass]="m.quantiteM < 5 ? 'text-danger fw-bold' : ''">{{ m.quantiteM }}</td>
+              <td>{{ m.dateM | date:'short' }}</td>
+              <td>{{ m.userNom }}</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>

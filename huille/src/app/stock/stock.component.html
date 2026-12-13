@@ -1,0 +1,54 @@
+<div class="container mt-5">
+  <h2 class="mb-4 text-primary fw-bold">Stock des Produits</h2>
+
+
+  <div *ngIf="message" class="alert alert-dismissible fade show"
+    [ngClass]="{'alert-success': message.type==='success', 'alert-danger': message.type==='error'}" role="alert">
+    {{ message.text }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded-3 overflow-hidden">
+    <table class="table align-middle table-hover text-center mb-0">
+      <thead class="table-light text-uppercase text-muted">
+        <tr>
+          <th scope="col">Nom</th>
+
+          <th scope="col">Prix par L</th>
+          <th scope="col">Seuil Min en L</th>
+          <th scope="col">Quantité</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of produits" class="align-middle text-center">
+          <td class="fw-medium">{{ p.nomP }}</td>
+
+          <td class="fw-semibold">{{ p.prixP | number:'1.2-2' }} DT</td>
+          <td>{{ p.seuilMin }}</td>
+          <td>{{ p.quantiteS }}</td>
+          <td>
+            <span class="badge rounded-pill px-3 py-2" [ngClass]="{
+                    'bg-success': p.status === 'OK',
+                    'bg-warning text-dark': p.status === 'ALERTE',
+                    'bg-danger': p.status === 'RUPTURE'
+                  }">
+              {{ p.status || 'N/A' }}
+            </span>
+          </td>
+          <td>
+            <div class="d-flex justify-content-center gap-2">
+              <input type="number" class="form-control form-control-sm shadow-sm" [(ngModel)]="quantiteAAjouter[p.idP]"
+                min="1" placeholder="Qté" style="width: 80px; border-radius: 0.5rem;">
+              <button class="btn btn-sm btn-success shadow-sm" (click)="ajouterQuantite(p.idP)"
+                [disabled]="!quantiteAAjouter[p.idP] || quantiteAAjouter[p.idP] <= 0">
+                <i class="bi bi-plus-lg"></i> Ajouter
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,107 @@
+<div class="container-fluid produit-container">
+
+
+  <div class="stats-card">
+    <i class="fas fa-box"></i>
+    <div>
+      <h3>{{ produits.length }}</h3>
+      <span>Total Produits</span>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+
+  
+    <div class="col-lg-4">
+      <div class="card shadow-sm p-3">
+        <h5 class="mb-3">
+          <i class="fas fa-plus-circle"></i>
+          {{ editingProduitId ? 'Modifier Produit' : 'Ajouter Produit' }}
+        </h5>
+
+        <form [formGroup]="produitForm" (ngSubmit)="onSubmit()">
+
+          <input type="text" class="form-control mb-2" placeholder="Nom du produit" formControlName="nomP">
+
+          <input type="text" class="form-control mb-2" placeholder="Description" formControlName="desP">
+
+          <input type="number" class="form-control mb-2" placeholder="Prix (TND)" formControlName="prixP">
+
+          <input type="number" class="form-control mb-2" placeholder="Seuil minimum" formControlName="seuilMin">
+
+        
+          <input type="file" class="form-control mb-2" (change)="onFileSelected($event)">
+
+          <img *ngIf="imagePreview" [src]="imagePreview" class="img-thumbnail mb-2" width="150">
+
+    
+
+
+          <button class="btn btn-success w-100">
+            <i class="fas fa-save"></i>
+            {{ editingProduitId ? 'Modifier' : 'Ajouter' }}
+          </button>
+
+          <button *ngIf="editingProduitId" type="button" class="btn btn-secondary w-100 mt-2" (click)="cancelEdit()">
+            Annuler
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+
+   
+    <div class="col-lg-8">
+      <div class="mb-4">
+        <input type="text" class="form-control shadow-sm" placeholder="🔍 Rechercher Produits..."
+          [(ngModel)]="searchText" name="searchText">
+      </div>
+      <div class="card shadow-sm p-3">
+        <h5 class="mb-3">
+          <i class="fas fa-list"></i>
+          Liste des Produits
+        </h5>
+
+        <table class="table table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Nom</th>
+              <th>description</th>
+              <th>Prix</th>
+              <th>Stock Min en L</th>
+              <th>Image</th>
+
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let p of filteredProduit">
+              <td>{{ p.nomP }}</td>
+               <td>{{ p.desP }}</td>
+
+              <td>{{ p.prixP }} TND</td>
+              <td>{{ p.seuilMin }} L</td>
+              <td>
+                <img *ngIf="p.imageP" [src]="'http://localhost:8080/' + p.imageP" class="img-table">
+              </td>
+
+              <td>
+                <button class="btn btn-warning btn-sm me-1" (click)="editProduit(p)">
+                  <i class="fas fa-edit"></i>
+                </button>
+
+                <button class="btn btn-danger btn-sm" (click)="deleteProduit(p.idP!)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

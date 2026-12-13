@@ -1,0 +1,84 @@
+<div class="container mt-3">
+
+  <h2>{{ editingId ? 'Modifier Commande' : 'Ajouter Commande' }}</h2>
+
+  <form [formGroup]="commandeForm" (ngSubmit)="submit()">
+
+    <div class="mb-2">
+      <label>Produit</label>
+      <select class="form-control" formControlName="idP" (change)="onProduitChange($any($event.target).value)">
+        <option value="">-- Sélectionner un produit --</option>
+        <option *ngFor="let p of produits" [value]="p.idP">{{ p.nomP }}</option>
+      </select>
+
+    </div>
+
+  
+    <p *ngIf="produitSelected">Stock disponible: {{ produitSelected.quantite }}</p>
+
+
+    <div class="mb-2">
+      <label>Quantité</label>
+      <input type="number" class="form-control" formControlName="quantiteC" [max]="produitSelected?.quantite || 9999"
+        placeholder="Saisir quantité">
+    </div>
+
+
+    <div class="mb-2">
+      <label>Date Commande</label>
+      <input type="date" class="form-control" formControlName="dateCommande">
+    </div>
+
+  
+    <div class="mb-2">
+      <label>Date Réception</label>
+      <input type="date" class="form-control" formControlName="dateReception">
+    </div>
+
+  
+    <div class="mb-2">
+      <label>Fournisseur</label>
+      <select class="form-control" formControlName="idF">
+        <option value="">-- Sélectionner un fournisseur --</option>
+        <option *ngFor="let f of fournisseurs" [value]="f.idF">{{ f.nomF }}</option>
+      </select>
+    </div>
+
+  
+    <button type="submit" class="btn btn-primary">{{ editingId ? 'Modifier' : 'Ajouter' }}</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="resetForm()">Annuler</button>
+  </form>
+
+  <hr>
+
+  <h3>Liste des Commandes</h3>
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Quantité</th>
+        <th>Date Commande</th>
+        <th>Date Réception</th>
+        <th>Produit</th>
+        <th>Fournisseur</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of commandes">
+        <td>{{ c.idC }}</td>
+        <td>{{ c.quantiteC }}</td>
+        <td>{{ c.dateCommande }}</td>
+        <td>{{ c.dateReception }}</td>
+        <td>{{ c.produit?.nomP }}</td>
+        <td>{{ c.fournisseur?.nomF }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="edit(c)">Modifier</button>
+          <button class="btn btn-sm btn-danger me-2" (click)="delete(c.idC)">Supprimer</button>
+          <button class="btn btn-sm btn-success" (click)="generatePdf(c)">Télécharger PDF</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
